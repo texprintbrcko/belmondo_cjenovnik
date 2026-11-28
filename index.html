@@ -32,8 +32,8 @@
   ['Vodka',[['Smirnoff','','3.50'],['Absolut','','3.50'],['Belvedere','','6.50'],['Belvedere','0.375l','80.00'],['Blevedere','0.7l','150.00'],['Belvedere','1.75l','380.00'],['Belvedere','3.00l','650.00']]],
   ['Moet',[['Moet Mini','0.20l','40.00'],['Moet Classic','0.75l','180.00'],['Moet Ice Imperial','0.75l','200.00'],['Moet Rose','0.75l','250.00']]],
   ['Energetska pića',[['Red Bull','','6.00'],['Red Bull Zero','','6.00'],['Guarana','', '4.00']]],
-  ['Kokteli',[['Aperitivo','','8.00'],['Hugo','','8.00'],['Limoncello Spritz','','9.00'],['Pornstar Martini','','10.00'],['Mojito','','8.00'],['Blue Lagoon','','8.00'],['Tropical Margarita','','9.00'],['Ruby Sour','','8.00'],['Cherry Blossom Fizz','','8.00'],['Sex on the Beach','','8.00'],['Bezalkoholni Moktail','','9.00'],['Peach and Ginger Collins','','10.00']]]];
-  ['Meza',[['Belmondo meze','','25.00'],['Goveđe Belmondo meze','','20.00'],['Belmondo plata sireva','', '20.00']]],
+  ['Kokteli',[['Aperitivo','','8.00'],['Hugo','','8.00'],['Limoncello Spritz','','9.00'],['Pornstar Martini','','10.00'],['Mojito','','8.00'],['Blue Lagoon','','8.00'],['Tropical Margarita','','9.00'],['Ruby Sour','','8.00'],['Cherry Blossom Fizz','','8.00'],['Sex on the Beach','','8.00'],['Bezalkoholni Moktail','','9.00'],['Peach and Ginger Collins','','10.00']]]],
+  ['Meza',[['Belmondo meze','','25.00'],['Goveđe Belmondo meze','','20.00'],['Belmondo plata sireva','', '20.00']]];
   const slug=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
   const nav=document.querySelector('#nav'),root=document.querySelector('#menu');
   menu.forEach(([title,items,note])=>{const id=slug(title);nav.insertAdjacentHTML('beforeend',`<a href="#${id}">${title}</a>`);root.insertAdjacentHTML('beforeend',`<section class="section" id="${id}"><h2>${title}</h2><div class="card">${items.map(([n,s,p])=>`<div class="item"><span class="name">${n}</span><span class="size">${s}</span><span class="price">${p} KM</span></div>`).join('')}${note?`<p class="note">${note}</p>`:''}</div></section>`)});
